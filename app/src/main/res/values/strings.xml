@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DigiHealth</string>
+
+    <string name="intro1_title">Care that comes to you</string>
+    <string name="intro1_text">Talk to a doctor, book visits and keep your whole health record in one place.</string>
+    <string name="intro2_title">Labs, scans and medicines</string>
+    <string name="intro2_text">See your results as soon as your doctor releases them, and order medicines from a verified pharmacy.</string>
+    <string name="intro3_title">Help when it matters</string>
+    <string name="intro3_text">Request an ambulance in seconds, with your location if you choose to share it.</string>
+
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get started</string>
+    <string name="menu">Menu</string>
+    <string name="more">More</string>
+    <string name="refresh">Refresh</string>
+    <string name="scan">Scan a code</string>
+    <string name="alerts">Alerts</string>
+    <string name="sign_out">Sign out</string>
+    <string name="server_settings">Server address</string>
+    <string name="server_label">Server address</string>
+    <string name="server_hint">https://your-server.example</string>
+    <string name="server_invalid">Enter a web address that starts with https:// (http:// works only for the emulator\'s own computer, 10.0.2.2).</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="use_default">Use default</string>
+    <string name="retry">Try again</string>
+    <string name="offline_title">Can\'t reach the server</string>
+    <string name="offline_text">Check your internet connection. If it works, the server address may be wrong.</string>
+    <string name="loading">Loading…</string>
+    <string name="signed_out_notice">You were signed out. Please sign in again.</string>
+    <string name="open">Open</string>
+
+    <string name="sos">SOS</string>
+    <string name="sos_title">Emergency help</string>
+    <string name="sos_request">Request an ambulance</string>
+    <string name="sos_request_location">Request an ambulance and share my location</string>
+    <string name="sos_call">Call %1$s now</string>
+    <string name="sos_finding">Finding your location…</string>
+    <string name="sos_no_location">Your location could not be found. Type the address in the form instead.</string>
+    <string name="sos_note">If you can phone, call first. Do not use this for non-urgent problems.</string>
+
+    <string name="scan_no_field">There is no code box on this page.</string>
+    <string name="scan_failed">The scanner could not start.</string>
+    <string name="downloading">Downloading…</string>
+    <string name="download_failed">The file could not be downloaded.</string>
+    <string name="open_file">Open with</string>
+    <string name="cannot_open_link">No app can open this link.</string>
+    <string name="choose_file">Choose a file</string>
+    <string name="alert_channel_name">Alerts</string>
+    <string name="alert_channel_desc">Critical results, new requests and other things that need you.</string>
+    <string name="alert_public">New alert</string>
+    <string name="print_job">DigiHealth page</string>
+</resources>

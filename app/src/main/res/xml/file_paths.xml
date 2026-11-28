@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Photos taken for an upload, and files opened from a download. Both are short-lived (cleaned up automatically). -->
+    <cache-path name="uploads" path="uploads/" />
+    <cache-path name="downloads" path="downloads/" />
+</paths>
