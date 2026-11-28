@@ -1,0 +1,60 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      server:
+        description: "DigiHealth server address (https://...). Leave empty for the default."
+        required: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SERVER: ${{ inputs.server || vars.DIGIHEALTH_SERVER || 'http://10.0.2.2:8000' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find the Android project
+        id: find
+        run: |
+          if [ -f android/settings.gradle.kts ]; then
+            echo "dir=android" >> "$GITHUB_OUTPUT"
+          elif [ -f settings.gradle.kts ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "No Android project found (expected android/settings.gradle.kts)"; exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      # The project has no gradlew yet, so install Gradle 8.9 directly.
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build debug APK and run unit tests
+        working-directory: ${{ steps.find.outputs.dir }}
+        run: gradle assembleDebug testDebugUnitTest --stacktrace -PdigihealthServer="$SERVER"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: digihealth-debug-apk
+          path: ${{ steps.find.outputs.dir }}/app/build/outputs/apk/debug/*.apk
+
+      - name: Upload build reports (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-reports
+          path: |
+            ${{ steps.find.outputs.dir }}/app/build/reports
+            ${{ steps.find.outputs.dir }}/app/build/outputs/logs
